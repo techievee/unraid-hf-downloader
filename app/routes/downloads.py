@@ -49,7 +49,7 @@ def delete_download(download_id):
 
     import shutil
     import os
-    path = row.get("target_path")
+    path = row["target_path"]
     if path and os.path.exists(path):
         shutil.rmtree(path)
 
