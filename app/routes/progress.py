@@ -1,4 +1,4 @@
-from flask import Blueprint, request, Response, current_app
+from flask import Blueprint, Response, stream_with_context, current_app
 import json
 import time
 from ..database import get_db
@@ -11,43 +11,44 @@ def progress_stream():
     """SSE endpoint that streams download progress events."""
 
     def event_stream():
-        last_id = request.args.get("lastEventId")
         while True:
-            db = get_db()
-            active = db.execute(
-                "SELECT id, repo_id, status, progress_pct FROM downloads WHERE status='active'"
-            ).fetchall()
-            db.close()
+            try:
+                db = get_db()
+                active = db.execute(
+                    "SELECT id, repo_id, status, progress_pct FROM downloads WHERE status='active'"
+                ).fetchall()
+                db.close()
 
-            for d in active:
-                event = {
-                    "id": d["id"],
-                    "repo_id": d["repo_id"],
-                    "status": d["status"],
-                    "progress_pct": d["progress_pct"],
-                }
-                yield f"event: progress\ndata: {json.dumps(event)}\n\n"
+                for d in active:
+                    event = {
+                        "id": d["id"],
+                        "repo_id": d["repo_id"],
+                        "status": d["status"],
+                        "progress_pct": d["progress_pct"],
+                    }
+                    yield f"event: progress\ndata: {json.dumps(event)}\n\n"
 
-            # Check for completed/failed
-            changed = db.execute(
-                "SELECT id, repo_id, status, error_message FROM downloads WHERE updated_at > datetime('now', '-60 seconds')"
-            ).fetchall()
-            db.close()
+                changed = db.execute(
+                    "SELECT id, repo_id, status, error_message FROM downloads WHERE updated_at > datetime('now', '-60 seconds')"
+                ).fetchall()
+                db.close()
 
-            for c in changed:
-                event = {
-                    "id": c["id"],
-                    "repo_id": c["repo_id"],
-                    "status": c["status"],
-                }
-                if c.get("error_message"):
-                    event["message"] = c["error_message"]
-                yield f"event: status\ndata: {json.dumps(event)}\n\n"
+                for c in changed:
+                    event = {
+                        "id": c["id"],
+                        "repo_id": c["repo_id"],
+                        "status": c["status"],
+                    }
+                    if c.get("error_message"):
+                        event["message"] = c["error_message"]
+                    yield f"event: status\ndata: {json.dumps(event)}\n\n"
+            except Exception as e:
+                yield f"event: error\ndata: {json.dumps({'message': str(e)})}\n\n"
 
             time.sleep(2)
 
     return Response(
-        event_stream(),
+        stream_with_context(event_stream()),
         mimetype="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

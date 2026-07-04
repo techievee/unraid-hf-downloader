@@ -43,10 +43,31 @@ def create_app():
     app.register_blueprint(browser_bp)
     app.register_blueprint(settings_bp)
 
+    from flask import render_template
+
     @app.route("/")
     def index():
-        from flask import render_template
         return render_template("index.html")
+
+    @app.route("/models")
+    def models():
+        return render_template("models.html")
+
+    @app.route("/downloads")
+    def downloads():
+        return render_template("downloads.html")
+
+    @app.route("/schedule")
+    def schedule():
+        return render_template("schedule.html")
+
+    @app.route("/browser")
+    def browser():
+        return render_template("browser.html")
+
+    @app.route("/settings")
+    def settings():
+        return render_template("settings.html")
 
     @app.route("/health")
     def health():
