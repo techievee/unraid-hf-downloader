@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="settings-page">
+    <h1>Settings</h1>
+    <div class="settings-form">
+        <div class="form-group">
+            <label>Hugging Face Token</label>
+            <input type="password" id="hf-token" placeholder="hf_xxxxxxxxxxxxx">
+            <button onclick="setHFToken()">Save Token</button>
+        </div>
+        <div class="form-group">
+            <label>Max Concurrent Downloads</label>
+            <input type="number" id="max-concurrent" min="1" max="8" value="2">
+        </div>
+        <div class="form-group">
+            <label>Max Workers per Download</label>
+            <input type="number" id="max-workers" min="1" max="16" value="8">
+        </div>
+        <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+</div>
+{% endblock %}

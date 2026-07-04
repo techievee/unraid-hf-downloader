@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Scheduled Downloads{% endblock %}
+{% block content %}
+<div class="schedule-page">
+    <h1>Scheduled Downloads</h1>
+    <div class="schedule-form">
+        <input type="text" id="sched-repo" placeholder="Model repo">
+        <input type="text" id="sched-cron" placeholder="Cron (e.g. 0 2 * * *)">
+        <button onclick="addSchedule()">Add Schedule</button>
+    </div>
+    <table id="schedule-table">
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>Cron</th>
+                <th>Enabled</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+    </table>
+</div>
+{% endblock %}

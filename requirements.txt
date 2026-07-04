@@ -1,0 +1,4 @@
+flask==3.1.*
+huggingface-hub==0.28.*
+apscheduler==3.11.*
+flask-cors==5.0.*

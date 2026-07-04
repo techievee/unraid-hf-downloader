@@ -1,0 +1,13 @@
+services:
+  hf-downloader:
+    build: .
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./models:/models
+      - ./config:/config
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+      - MAX_CONCURRENT=2
+      - MAX_WORKERS=8
+      - WEB_PORT=5555

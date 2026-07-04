@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}File Browser{% endblock %}
+{% block content %}
+<div class="browser-page">
+    <h1>File Browser</h1>
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <table class="file-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Modified</th>
+            </tr>
+        </thead>
+        <tbody id="file-body"></tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>hf-downloader</Name>
+  <Repository>betmakers/hf-downloader</Repository>
+  <Registry>https://hub.docker.com/r/betmakers/hf-downloader</Registry>
+  <Network>bridge</Network>
+  <MyIP></MyIP>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/betmakers/unraid-hf-downloader/issues</Support>
+  <Project>https://github.com/betmakers/unraid-hf-downloader</Project>
+  <Overview>Hugging Face Model Downloader for Unraid.
+
+Search, download, and manage Hugging Face models through a clean web UI.
+Features:
+• Search Hugging Face models
+• Download to mounted directories with progress tracking
+• Download queue with concurrent downloads
+• Scheduled downloads
+• File browser for downloaded models
+• Support for gated models via HF token</Overview>
+  <Category>Development: Tools</Category>
+  <Web>http://[IP]:[PORT:5555]</Web>
+  <TemplateURL>https://raw.githubusercontent.com/betmakers/unraid-hf-downloader/master/unraid-template.xml</TemplateURL>
+  <Icon>https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-sms-sm.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+
+  <Networks>
+    <Network>
+      <Mode>bridge</Mode>
+      <Interface></Interface>
+    </Network>
+  </Networks>
+
+  <Data>
+    <Data>
+      <Name>MODEL_PATH</Name>
+      <Host>/mnt/user/models</Host>
+      <Container>/models</Container>
+      <Description>Directory where models will be downloaded</Description>
+    </Data>
+    <Data>
+      <Name>APP_DATA</Name>
+      <Host>/mnt/user/appdata/hf-downloader</Host>
+      <Container>/config</Container>
+      <Description>Application data (database, settings)</Description>
+    </Data>
+  </Data>
+
+  <Ports>
+    <Port>
+      <HostPort>5555</HostPort>
+      <ContainerPort>5555</ContainerPort>
+      <Protocol>tcp</Protocol>
+      <Description>Web UI port</Description>
+    </Port>
+  </Ports>
+
+  <Labels></Labels>
+
+  <Environment>
+    <Variable>
+      <Name>HF_TOKEN</Name>
+      <Value></Value>
+      <Description>Hugging Face API token (for gated models)</Description>
+    </Variable>
+    <Variable>
+      <Name>MAX_CONCURRENT</Name>
+      <Value>2</Value>
+      <Description>Maximum concurrent downloads</Description>
+    </Variable>
+    <Variable>
+      <Name>MAX_WORKERS</Name>
+      <Value>8</Value>
+      <Description>Download threads per model</Description>
+    </Variable>
+    <Variable>
+      <Name>PUID</Name>
+      <Value>99</Value>
+      <Description>User ID</Description>
+    </Variable>
+    <Variable>
+      <Name>PGID</Name>
+      <Value>100</Value>
+      <Description>Group ID</Description>
+    </Variable>
+  </Environment>
+
+  <Description>Hugging Face Model Downloader for Unraid. Search, download, and manage models through a web UI.</Description>
+</Container>

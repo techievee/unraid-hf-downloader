@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HF Downloader{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🤗</span>
+            <span>HF Downloader</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if active_page == 'index' %}active{% endif %}">Dashboard</a></li>
+            <li><a href="/models" class="{% if active_page == 'models' %}active{% endif %}">Search Models</a></li>
+            <li><a href="/downloads" class="{% if active_page == 'downloads' %}active{% endif %}">Downloads</a></li>
+            <li><a href="/schedule" class="{% if active_page == 'schedule' %}active{% endif %}">Schedule</a></li>
+            <li><a href="/browser" class="{% if active_page == 'browser' %}active{% endif %}">File Browser</a></li>
+            <li><a href="/settings" class="{% if active_page == 'settings' %}active{% endif %}">Settings</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

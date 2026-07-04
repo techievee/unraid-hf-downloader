@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Downloads{% endblock %}
+{% block content %}
+<div class="downloads-page">
+    <h1>Downloads</h1>
+    <div class="input-group">
+        <input type="text" id="new-repo" placeholder="Enter model repo (e.g. meta-llama/Llama-2-7b)">
+        <button onclick="startDownload('new-repo')">Add to Queue</button>
+    </div>
+    <div id="download-list" class="download-list"></div>
+</div>
+{% endblock %}

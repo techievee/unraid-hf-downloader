@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Search Models{% endblock %}
+{% block content %}
+<div class="models-page">
+    <h1>Search Models</h1>
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search Hugging Face models..." onkeypress="if(event.key==='Enter')searchModels()">
+        <select id="sort-select">
+            <option value="downloads">Downloads</option>
+            <option value="likes">Likes</option>
+            <option value="lastModified">Last Modified</option>
+            <option value="trending">Trending</option>
+        </select>
+        <button onclick="searchModels()">Search</button>
+    </div>
+    <div id="model-results" class="model-grid"></div>
+</div>
+{% endblock %}
